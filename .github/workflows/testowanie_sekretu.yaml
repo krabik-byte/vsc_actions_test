@@ -31,5 +31,10 @@ jobs:
         run: |
           mkdir -p "$HOME/secrets"
           printf '%s\n' "$HASLO_GPG" | gpg --quiet --batch --yes --pinentry-mode loopback --passphrase-fd 0 --output "$HOME/secrets/sekret.json" --decrypt sekret.json.gpg
-      - name: Podgląd pliku odszyfrowanego
-        run: cat "$HOME/secrets/sekret.json"
+      - name: Sprawdzenie pliku odszyfrowanego
+        run: |
+          echo "Klucze w pliku sekret.json:"
+          jq -r 'keys[]' "$HOME/secrets/sekret.json"
+      - name: Usunięcie pliku odszyfrowanego
+        if: always()
+        run: rm -f "$HOME/secrets/sekret.json"
