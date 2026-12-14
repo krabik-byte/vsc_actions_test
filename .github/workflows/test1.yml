@@ -26,11 +26,11 @@ jobs:
   moje_pierwsze_zadanie:
     # runs-on: debian13_runner1
     runs-on: ubuntu-latest
-    env:
-      NFT_URL: https://www.netfilter.org/projects/nftables/files/nftables-1.0.6.1.tar.xz
-      NFT_DIR: downloads
-      NFT_FILE: nftables-1.0.6.1.tar.xz
-      NFT_KEY_FILE: downloads/nftables.url
+    # env:
+    #   NFT_URL: https://www.netfilter.org/projects/nftables/files/nftables-1.0.6.1.tar.xz
+    #   NFT_DIR: downloads
+    #   NFT_FILE: nftables-1.0.6.1.tar.xz
+    #   NFT_KEY_FILE: downloads/nftables.url
     steps:
       - name: Sprawdzamy wersję Python
         run: python3 -V
@@ -39,22 +39,31 @@ jobs:
       - name: Wyświetl listę plików
         run: ls -la
       - uses: actions/checkout@v4
-      - name: Przygotuj katalog i plik z URL do klucza cache
+      # - name: Przygotuj katalog i plik z URL do klucza cache
+      #   run: |
+      #     mkdir -p "$NFT_DIR"
+      #     echo "$NFT_URL" > "$NFT_KEY_FILE"
+      # - name: Przywróć/zapisz cache dla nftables
+      #   id: cache-nft
+      #   uses: actions/cache@v6
+      #   with:
+      #     path: ${{ env.NFT_DIR }}/nftables-1.0.6.1.tar.xz
+      #     key: nftables-${{ runner.os }}-${{ hashFiles(env.NFT_KEY_FILE) }}
+      # - name: Pobierz nftables (jeśli brak w cache)
+      #   if: steps.cache-nft.outputs.cache-hit != 'true'
+      #   run: |
+      #     echo "Brak trafienia w cache - pobieram z: $NFT_URL"
+      #     curl -fL --retry 3 "$NFT_URL" -o "$NFT_DIR/$NFT_FILE"
+      #     ls -lh "$NFT_DIR"
+      - name: Tworzenie zmiennej z wersją jądra systemu operacyjnego
+        id: zmienna_jadro
         run: |
-          mkdir -p "$NFT_DIR"
-          echo "$NFT_URL" > "$NFT_KEY_FILE"
-      - name: Przywróć/zapisz cache dla nftables
-        id: cache-nft
-        uses: actions/cache@v6
-        with:
-          path: ${{ env.NFT_DIR }}/nftables-1.0.6.1.tar.xz
-          key: nftables-${{ runner.os }}-${{ hashFiles(env.NFT_KEY_FILE) }}
-      - name: Pobierz nftables (jeśli brak w cache)
-        if: steps.cache-nft.outputs.cache-hit != 'true'
-        run: |
-          echo "Brak trafienia w cache - pobieram z: $NFT_URL"
-          curl -fL --retry 3 "$NFT_URL" -o "$NFT_DIR/$NFT_FILE"
-          ls -lh "$NFT_DIR"
+          JADRO=$(uname -a)
+          echo "Jądro w systemie to $JADRO"
+      - name: Wyświetl zawartość zmiennej jądro
+        env:
+          wersja_jadro: ${{ steps.zmienna_jadro.outputs.JADRO }}
+        run: echo "Jądro w systemie to $wersja_jadro"
       - name: Wyświetl listę plików po checkout
         run: ls -la
       - name: Testujemy zmienne input
