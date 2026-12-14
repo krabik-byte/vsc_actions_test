@@ -9,6 +9,8 @@ permissions:
 jobs:
   testy_sekretu:
     runs-on: ubuntu-latest
+    environment:
+      name: 'Produkcja'
     steps:
       - name: Test sekretu repozytorium
         env:
@@ -18,3 +20,7 @@ jobs:
         env:
           ZMIENNA_REPO: ${{ vars.Testowa_zmienna_repo }}
         run: echo "Zmienna repozytorium to $ZMIENNA_REPO"
+      - name: Test sekretu środowiska
+        env:
+          SEKRET_SRODOWISKA: ${{ secrets.sekret_srodowiska }}
+        run: echo "Sekret środowiska to $SEKRET_SRODOWISKA"
