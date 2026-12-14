@@ -1,0 +1,20 @@
+name: Testowanie sekretu
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testy_sekretu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test sekretu repozytorium
+        env:
+          SEKRET_REPO: ${{ secrets.Testowy_sekret_repo }}
+        run: echo "Sekret repozytorium to $SEKRET_REPO"
+      - name: Test zmiennej repozytorium
+        env:
+          ZMIENNA_REPO: ${{ vars.Testowa_zmienna_repo }}
+        run: echo "Zmienna repozytorium to $ZMIENNA_REPO"
