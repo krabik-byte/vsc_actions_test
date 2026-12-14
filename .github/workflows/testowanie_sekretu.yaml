@@ -24,3 +24,12 @@ jobs:
         env:
           SEKRET_SRODOWISKA: ${{ secrets.sekret_srodowiska }}
         run: echo "Sekret środowiska to $SEKRET_SRODOWISKA"
+      - uses: actions/checkout@v7
+      - name: Odszyfrowanie pliku
+        env:
+          HASLO_GPG: ${{ secrets.HASLO_GPG1 }}
+        run: |
+          mkdir -p "$HOME/secrets"
+          printf '%s\n' "$HASLO_GPG" | gpg --quiet --batch --yes --pinentry-mode loopback --passphrase-fd 0 --output "$HOME/secrets/sekret.json" --decrypt sekret.json.gpg
+      - name: Podgląd pliku odszyfrowanego
+        run: cat "$HOME/secrets/sekret.json"
