@@ -3,13 +3,14 @@ name: pierwszy_przeplyw
 on:
   schedule:
     - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   moje_pierwsze_zadanie:
-    runs-on: debian13_runner1
+    runs-on: ubuntu-latest
     steps:
       - name: Sprawdzamy wersję Python
         run: python3 -V
